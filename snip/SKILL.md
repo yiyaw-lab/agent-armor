@@ -4,6 +4,8 @@ argument-hint: "<file>[:<start>-<end>] [slug] — or just describe the snippet f
 allowed-tools: Bash, Read, Write, Edit
 ---
 
+<!-- mirror:transform — intentional divergence: the disclosure-boundary memory reference is genericized (private copy names a specific project's boundary memory) -->
+
 You are saving a snippet for one of the user's build-in-public X posts.
 
 ## Step 1 — Resolve the snippet
