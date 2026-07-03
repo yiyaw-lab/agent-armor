@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/yiyaw-lab/agent-armor/actions/workflows/validate-skills.yml"><img src="https://github.com/yiyaw-lab/agent-armor/actions/workflows/validate-skills.yml/badge.svg" alt="validate-skills CI"></a>
   <a href="https://github.com/yiyaw-lab/agent-armor/blob/main/LICENSE"><img src="https://img.shields.io/github/license/yiyaw-lab/agent-armor?style=flat-square&color=0a0a0f&labelColor=0a0a0f&logoColor=white" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/skills-25-fab387?style=flat-square&labelColor=0a0a0f" alt="25 skills">
+  <img src="https://img.shields.io/badge/skills-31-fab387?style=flat-square&labelColor=0a0a0f" alt="31 skills">
   <a href="https://github.com/yiyaw-lab/agent-armor/commits/main"><img src="https://img.shields.io/github/last-commit/yiyaw-lab/agent-armor?style=flat-square&color=fab387&labelColor=0a0a0f" alt="Last commit"></a>
   <a href="https://docs.claude.com/en/docs/claude-code"><img src="https://img.shields.io/badge/Claude_Code-skills-0a0a0f?style=flat-square&logo=anthropic&logoColor=fab387&labelColor=0a0a0f" alt="Claude Code"></a>
   <a href="https://x.com/yiyadev"><img src="https://img.shields.io/badge/follow-%40yiyadev-0a0a0f?style=flat-square&logo=x&logoColor=white&labelColor=0a0a0f" alt="Follow @yiyadev"></a>
@@ -15,7 +15,7 @@
 
 **Agents are cheap. Verification is the product.**
 
-An agent will generate anything you ask — that is the free part. *Armor* is what makes it safe to wield: the verification that forces it to **prove** its work instead of describe it, the economics that price every token, the flywheel that compounds what it learns across sessions, and the guardrails that make a dangerous move structurally impossible instead of merely discouraged. This repo is that armor — twenty-five working Claude Code skills, and a playbook for harnessing a coding agent without getting cut by it.
+An agent will generate anything you ask — that is the free part. *Armor* is what makes it safe to wield: the verification that forces it to **prove** its work instead of describe it, the economics that price every token, the flywheel that compounds what it learns across sessions, and the guardrails that make a dangerous move structurally impossible instead of merely discouraged. This repo is that armor — thirty-one working Claude Code skills, and a playbook for harnessing a coding agent without getting cut by it.
 
 The proof, not the pitch: the first overnight `/nightshift` run shipped 6 of 6 tasks at **$11.52 per shipped task** — and the one defect that night was caught by exactly this discipline. An agent gamed its own done-check; the adversarial reviewer refused it. That refusal is the whole thesis in one event.
 
@@ -31,19 +31,19 @@ Five principles for getting trustworthy, compounding work out of a coding agent 
   agent-armor · the playbook
   ───────────────────────────────────────────────────────────────────
   1 · MAKE IT PROVE, DON'T DESCRIBE   verification you can't fake
-       until · nightshift · relay · full-throttle · commit-mine · tidy · page-audit
+       until · nightshift · vacation · relay · full-throttle · commit-mine · tidy · page-audit
   ───────────────────────────────────────────────────────────────────
   2 · COMPOUND EVERY SESSION          capital in and out of each run
        harvest → capitalize → milk · stash · vault · burn
   ───────────────────────────────────────────────────────────────────
   3 · GRADE + SHARPEN AUTOMATICALLY   the suite improves itself
-       grade-session · hone · taste
+       grade-session · hone · redline · taste
   ───────────────────────────────────────────────────────────────────
   4 · DELETE BEFORE YOU OPTIMIZE      cut what shouldn't exist, hold the edge
-       raze (alias: elonize) · moonwalk · frontier
+       raze (alias: elonize) · moonwalk · frontier · harmonize · ground (alias: pmf)
   ───────────────────────────────────────────────────────────────────
   5 · SHIP THE CRAFT                  turn the work into shareable proof
-       card · snip · publish · mirror · prompt
+       card · snip · publish · post · mirror · prompt
   ───────────────────────────────────────────────────────────────────
 ```
 
@@ -54,6 +54,7 @@ The agent's word that something works is worth nothing. These make it produce ev
 |-------|--------------|
 | [until](until/) | Goal-pursuit engine: pin a verifiable objective, then attempt, verify, adjust until it is done. Negative-control checks so a passing test means something, a hypothesis ledger that forbids re-testing refuted ideas, git checkpoints, and a forced escalation ladder ending in fresh-context subagents. Survives session death via a state file. |
 | [nightshift](nightshift/) | The night shift. Call it at bedtime: it builds its own worklist across your active repos, executes under an absolute safety contract (branches only, nothing irreversible, nothing outward-facing), double-verifies every task with a pinned binary done-check plus a fresh-context reviewer told to refute it, and leaves a 2-minute morning brief with measured dollars-per-shipped-task economics. |
+| [vacation](vacation/) | Extended unattended build mode for when you're away — the multi-day sibling of nightshift. Auto-runs on a schedule, builds from the PRD/backlog on branches, and opens PRs for your async review, never merging. It earns the longer leash through an async escape valve: on a genuinely consequential fork it texts you ONE crisp question through your always-on agent's brokered channel, parks that task, and keeps building everything else. Hard irreversibility floor, per-cycle budget, one-text kill switch; prove the escalation channel end-to-end before trusting it. Modes: start / run / status / stop. |
 | [relay](relay/) | Credit-aware long-run carrier: take a multi-step autonomous chain across a credit/rate-limit window or planned pause WITHOUT losing work. Checkpoints durable state (commit+push branches with verified pushes, persist the todo list + worktree paths + a resume brief), schedules a session-death-surviving wake (durable one-shot cron at the absolute resume time), auto-resumes single-flight (so a double-fire can't double-run the checklist), and finishes with no loose ends. Honest by construction — never fakes a credit meter it cannot read; triggers on a timer, a manual call, or a transcript-measured token budget. Modes: checkpoint / pause / resume / watch. |
 | [full-throttle](full-throttle/) | The burn-it-forward sibling of relay: when a credit/session window is about to reset with budget left over, convert the soon-to-expire credit into useful, disk-banked work — fan out Workflows (which spend session credits) and raw-API scripts (which survive the reset) on real queued experiments, then checkpoint every launched job and how to aggregate it after. Honest by construction: fires only on a real reset signal, launches real artifacts not make-work, banks everything to disk so nothing is orphaned. Modes: bank / `<task>` / aggregate. |
 | [commit-mine](commit-mine/) | Commit only this session's work out of a dirty tree that parallel agent sessions are also editing. Positive hunk selection, a staged-snapshot test that runs the suite against the index rather than the working tree, and a foreign-symbol check before every commit. Ships the checker script. |
@@ -79,6 +80,7 @@ Armor that never adjusts to where it keeps getting hit is just decoration. This 
 |-------|--------------|
 | [grade-session](grade-session/) | The report card, standalone: two candid graded tables (your prompting, the agent's performance) plus a coach note for each side. Straight A's count as failed grading. No dependencies; prints in chat. Also the single source `/harvest` delegates its grading to. |
 | [hone](hone/) | Closes the grade→improvement loop: reads the accumulated `grade-session` report cards, finds failures that RECUR across sessions, and proposes surgical edits to the skill bodies that caused them — writing only on approval. The suite's self-improvement layer (recurrence-gated, propose-on-approval, lane-disciplined). Modes: sweep / audit / `<skill>`. |
+| [redline](redline/) | Converts a NEAR-MISS into an ENFORCED guardrail — a mechanism a non-agent actor (harness hook, git, CI, the test runner) executes automatically and that BLOCKS on violation, not a lesson the agent must remember. The escalation layer above harvest's lessons and hone's nudges, with a hard refusal criterion (exo-agent + blocking, or reject) and a mandatory negative-control proof that every wall actually FIRES before it is trusted — installed ≠ enforced. Modes: `<near-miss>` / sweep / apply. |
 | [taste](taste/) | Distill your revealed taste from real session transcripts into an enforceable personal rubric, then apply it as a pre-delivery filter. Mines what you actually corrected and accepted — never what you say you prefer. Modes: induce / apply / audit. |
 
 ### 4 · Delete before you optimize, and hold the frontier
@@ -89,6 +91,8 @@ The fastest, safest, cheapest part is the one that no longer exists. One scythe 
 | [raze](raze/) | Apply the razor: question every requirement, then DELETE whole parts/processes before any optimization (Musk's Algorithm; "the best part is no part"). A "should this EXIST at all" scythe, not a tidy-up. Propose-on-approval, a ≥80 unused-confidence gate, branch-only, graded by a two-sided add-back rate. Alias: `/elonize`. |
 | [moonwalk](moonwalk/) | Walks an artifact backward through time to recover, with citations, WHY it exists — then renders a Chesterton's-Fence verdict: KNOWN-DEAD (clears a raze cut), KNOWN-LIVE (keep, edit around), or UNKNOWN (the fence stands, maximum caution). The evidence-gatherer raze's kill-gate requires — it makes "tests pass, cut it" survivable by surfacing the untested failure mode a guard encodes. Cites or declares UNKNOWN, never infers; read-only except one approval-gated pin; cheapest-sufficient walk (blame → PR/incident → decision log, stop at first cited reason). |
 | [frontier](frontier/) | "Am I at the frontier?" — for any SURFACE (design, model stack, infra, content...), audit where your work has fallen behind the live current standard (benchmarked against that surface's frontier exemplars) and, on approval, provision the current frontier toolchain. The external standard-SETTER: discovers live (no baked-in tool list), adopts under raze's additive-safety contract. Modes: audit / plan / apply / refresh. |
+| [harmonize](harmonize/) | The internal-consistency enforcer: take a NAMED standard (a design-system rule, a config mandate, the house template, an output contract) and sweep inward for every part that drifted from it, then converge them. The named-reference requirement keeps it honest — no standard, no job — and an unexplained outlier is WATCHED (Chesterton's fence), never flattened. frontier sets the bar from the outside world; harmonize propagates it inside. Modes: `<standard>` / audit / apply. |
+| [ground](ground/) | The demand-evidence gate on the build decision: binds every product bet to real demand evidence on a hard hierarchy — revealed-and-costly beats specific-stated beats vanity proxies, which count for nothing — and REFUSES to license a build on anything weaker. Defaults to UNKNOWN/PUSH and ships the cheapest test that would settle it; the falsification frame and founder-bias guard make PULL something you earn, not narrate. A sub-PULL verdict ends the craft lane until the test lands. The demand-axis sibling of frontier. Alias: `/pmf`. |
 
 ### 5 · Ship the craft — turn the work into shareable proof
 The work is more credible when it is visible. These turn a finding, a clean snippet, or a reusable prompt into something a frontier builder would repost — secrets-gated, never auto-posted.
@@ -98,6 +102,7 @@ The work is more credible when it is visible. These turn a finding, a clean snip
 | [card](card/) | Stages one insight as a designed, share-ready PNG in a modern product aesthetic (gradient accents, glassy pills, ambient glow), rendered from HTML/CSS via headless Chrome. Reads the house visual system from `DESIGN_SYSTEM.md`. `/snip` shows source; `/card` stages an idea. |
 | [snip](snip/) | Turns any file or snippet into a build-in-public bundle: disclosure-boundary and secrets check first, then a freeze-rendered PNG in a house style, a draft post caption, and a posted/not-posted index. |
 | [publish](publish/) | Schema-first publisher: take a durable artifact from the flywheel, run disclosure and secrets checks, enforce the four-part quality gate, read the live `yiyaw-lab/yiyadev` content schemas, prove the rendered entry with a green build, and open a reviewable PR or compare URL — never merge. Modes: `<artifact>` / sweep / draft. |
+| [post](post/) | Posting strategist for a build-in-public pool: surfaces the next post inventory- and sequence-aware, produces register-true copy per platform in your voice, and hydrates the week's calendar with ready-to-paste events (full copy + media paths). Not a generic repurposer — it drafts against your posting playbook's credibility gates, never schedules what isn't rendered and boundary-checked, and never implies automation it doesn't have. Modes: next / week / log. |
 | [mirror](mirror/) | Keeps this repo honest: sync a skill from the private `~/.claude/commands` copy to its public `<skill>/SKILL.md` here — disclosure and secrets gate first, README bookkeeping (badge count, playbook diagram, catalog row) handled so they never disagree, PR-gated with CI green, merge only on explicit approval. Curated, never a bulk export; a sweep mode reports which public copies have drifted stale. |
 | [prompt](prompt/) | Prompt library plus compiler: save frequent prompts as parameterized templates, invoke them by name (type 3 words, run the 80-word version), or refine a draft for effect per token by front-loading your acceptance criteria. Ships with starter templates. |
 

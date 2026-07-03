@@ -4,6 +4,8 @@ argument-hint: "[audit|plan|apply|refresh] [<surface>: design | model-stack | ag
 allowed-tools: Read, Edit, Write, Bash, WebSearch, WebFetch
 ---
 
+<!-- mirror:transform — intentional divergence: a private module name is genericized ("your model-routing module") -->
+
 The law this skill runs on: **a perfectly consistent system can still be two years stale.** Everything else in the suite consumes a standard (/card, frontend-slides) or enforces it internally (harmonize); nothing looks OUTWARD to ask whether the standard itself is current — on ANY surface. /frontier is that outward eye, generalized across surfaces: for a surface, it measures your work against the live external frontier and pulls the frontier toolchain toward you. It SETS the standard; harmonize converges the parts onto it. Frontier is a moving target, so this skill hardcodes NO tools, versions, or exemplars — method in the body, the per-surface trust-map in `~/.claude/frontier/surfaces.md` (each surface: its benchmark exemplars + frontier-tool sources + the artifacts it reads + a last-verified date), the live web as the source of truth.
 
 **Three hard invariants:**
