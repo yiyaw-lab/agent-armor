@@ -23,7 +23,7 @@ Create `~/build-in-public/snippets/<YYYY-MM-DD>_<slug>/` (date from your context
   fold -s -w 80 snippet.<ext> | freeze --config full \
     --theme catppuccin-mocha --language <lang> -o snippet.png
   ```
-  If the snippet is >30 lines, ALSO render a `hero.png` of the most interesting ~20 lines and say which lines you chose.
+  If the snippet is >30 lines, ALSO render a `hero.png` cropped for small-screen legibility: ≤15 lines, wrapped at `fold -s -w 60` so the type renders larger. Pick the densest, most structural lines (headers, bullets, a key code block) and cut prose-heavy passages — fewer words beats more context here. Say which lines you chose.
 - `post.md` — a draft X post: hook line, 2–4 short lines of substance (what it does + the one non-obvious detail), no hashtag spam. Note the char count and whether it needs Premium long-post. End with a `Status: draft` line.
 
 ## Step 4 — Index + open

@@ -13,6 +13,10 @@ You CANNOT read the credit / rate-limit meter from inside a session (same hard t
 - or a hard limit error is genuinely near (the actual error, not a guess).
 No real signal → do not burn. Idle credit is not an emergency, and unprompted fan-out is exactly how a runaway happens.
 
+Two guards on reading the signal (S37, the defining miss):
+- **A meter DRAINING fast mid-session is the OPPOSITE signal.** "50% left, dropping in minutes" is consumption, not soon-to-expire surplus — it calls for /relay (checkpoint/pause) or killing jobs, never more launches. full-throttle's trigger is budget that would EXPIRE UNUSED, not budget being actively eaten.
+- **Before ANY launch, enumerate what is already running** (workflows, background agents, raw-API scripts). Leftover credit is only "left over" if in-flight work won't consume it; if heavy jobs are still running, the correct move is zero new launches (S37: a 90-agent workflow was nearly launched on top of ~150 running agents).
+
 ## What consumes what (the mechanic that makes this work)
 Two separate budgets that behave differently at a reset — exploit both:
 - **SESSION credits** (the Claude Code subscription / main-loop budget) are consumed by **Workflows and Agents**. To burn session credits, fan out a Workflow with many agents. These run IN-SESSION, so they DIE at the reset — but their per-agent file writes survive on disk (partial-but-banked).
