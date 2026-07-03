@@ -19,7 +19,7 @@ Maintain in the state file:
 - Tag each hypothesis with its layer: `code | config | environment | dependency | data | assumption`. You'll need this for escalation.
 
 ## Each iteration
-1. **Checkpoint** — before any risky change: `git stash push` or a WIP commit. A failed fix must be rolled back, not layered under the next fix. Compounding half-fixes is how loops corrupt the workspace.
+1. **Checkpoint** — before any risky change: a WIP commit, or `git stash push` ONLY in a tree where every piece of dirt is your own — never in a tree carrying a peer's/foreign dirt (a stash there silently swallows their in-progress work; the S38 parallel-build near-miss). A failed fix must be rolled back, not layered under the next fix. Compounding half-fixes is how loops corrupt the workspace.
 2. **Act** — smallest change that tests the hypothesis.
 3. **Verify** — run the pinned check for real; capture output. A pass must be reproduced once (re-run, clean state if cheap) before you trust it — flaky passes are how loops end in false victory.
 4. **Record** — update the ledger + state file. Failed experiment? Roll back to checkpoint before iterating.
@@ -35,6 +35,7 @@ Maintain in the state file:
 - 🛑 Thrashing: no new falsifiable hypothesis exists in any layer.
 - 🛑 Cap (default 10).
 - 🛑 User-blocked: needs credentials, a decision, money, or hardware only the user has — name it precisely.
+- 🛑 **Diminishing returns on a subjective/scored check** — when the verifier is a graded judge/panel, not a binary pass, its score is ASYMPTOTIC: it plateaus and the all-high bar may never cleanly fire. Track the score delta per iteration; when it flattens (~2 iterations of marginal gain), STOP and surface the plateau + best result + any anchor-conflict as a fork for the user. Cap the expensive judge cadence to every 2-3 iterations, not every one. (Banked from a /until loop that ran ~10 panels / ~3.7M tokens against an asymptotic bar.)
 
 ## Final report
 ✅ or 🛑 · the verified evidence (real output, not paraphrase) · iterations used · the ledger · state-file path. On 🛑: the exact resume command.
