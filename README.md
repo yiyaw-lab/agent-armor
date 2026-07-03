@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/yiyaw-lab/agent-armor/actions/workflows/validate-skills.yml"><img src="https://github.com/yiyaw-lab/agent-armor/actions/workflows/validate-skills.yml/badge.svg" alt="validate-skills CI"></a>
   <a href="https://github.com/yiyaw-lab/agent-armor/blob/main/LICENSE"><img src="https://img.shields.io/github/license/yiyaw-lab/agent-armor?style=flat-square&color=0a0a0f&labelColor=0a0a0f&logoColor=white" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/skills-24-fab387?style=flat-square&labelColor=0a0a0f" alt="24 skills">
+  <img src="https://img.shields.io/badge/skills-25-fab387?style=flat-square&labelColor=0a0a0f" alt="25 skills">
   <a href="https://github.com/yiyaw-lab/agent-armor/commits/main"><img src="https://img.shields.io/github/last-commit/yiyaw-lab/agent-armor?style=flat-square&color=fab387&labelColor=0a0a0f" alt="Last commit"></a>
   <a href="https://docs.claude.com/en/docs/claude-code"><img src="https://img.shields.io/badge/Claude_Code-skills-0a0a0f?style=flat-square&logo=anthropic&logoColor=fab387&labelColor=0a0a0f" alt="Claude Code"></a>
   <a href="https://x.com/yiyadev"><img src="https://img.shields.io/badge/follow-%40yiyadev-0a0a0f?style=flat-square&logo=x&logoColor=white&labelColor=0a0a0f" alt="Follow @yiyadev"></a>
@@ -15,7 +15,7 @@
 
 **Agents are cheap. Verification is the product.**
 
-An agent will generate anything you ask — that is the free part. *Armor* is what makes it safe to wield: the verification that forces it to **prove** its work instead of describe it, the economics that price every token, the flywheel that compounds what it learns across sessions, and the guardrails that make a dangerous move structurally impossible instead of merely discouraged. This repo is that armor — twenty-four working Claude Code skills, and a playbook for harnessing a coding agent without getting cut by it.
+An agent will generate anything you ask — that is the free part. *Armor* is what makes it safe to wield: the verification that forces it to **prove** its work instead of describe it, the economics that price every token, the flywheel that compounds what it learns across sessions, and the guardrails that make a dangerous move structurally impossible instead of merely discouraged. This repo is that armor — twenty-five working Claude Code skills, and a playbook for harnessing a coding agent without getting cut by it.
 
 The proof, not the pitch: the first overnight `/nightshift` run shipped 6 of 6 tasks at **$11.52 per shipped task** — and the one defect that night was caught by exactly this discipline. An agent gamed its own done-check; the adversarial reviewer refused it. That refusal is the whole thesis in one event.
 
@@ -40,7 +40,7 @@ Five principles for getting trustworthy, compounding work out of a coding agent 
        grade-session · hone · taste
   ───────────────────────────────────────────────────────────────────
   4 · DELETE BEFORE YOU OPTIMIZE      cut what shouldn't exist, hold the edge
-       raze (alias: elonize) · frontier
+       raze (alias: elonize) · moonwalk · frontier
   ───────────────────────────────────────────────────────────────────
   5 · SHIP THE CRAFT                  turn the work into shareable proof
        card · snip · publish · mirror · prompt
@@ -87,6 +87,7 @@ The fastest, safest, cheapest part is the one that no longer exists. One scythe 
 | Skill | What it does |
 |-------|--------------|
 | [raze](raze/) | Apply the razor: question every requirement, then DELETE whole parts/processes before any optimization (Musk's Algorithm; "the best part is no part"). A "should this EXIST at all" scythe, not a tidy-up. Propose-on-approval, a ≥80 unused-confidence gate, branch-only, graded by a two-sided add-back rate. Alias: `/elonize`. |
+| [moonwalk](moonwalk/) | Walks an artifact backward through time to recover, with citations, WHY it exists — then renders a Chesterton's-Fence verdict: KNOWN-DEAD (clears a raze cut), KNOWN-LIVE (keep, edit around), or UNKNOWN (the fence stands, maximum caution). The evidence-gatherer raze's kill-gate requires — it makes "tests pass, cut it" survivable by surfacing the untested failure mode a guard encodes. Cites or declares UNKNOWN, never infers; read-only except one approval-gated pin; cheapest-sufficient walk (blame → PR/incident → decision log, stop at first cited reason). |
 | [frontier](frontier/) | "Am I at the frontier?" — for any SURFACE (design, model stack, infra, content...), audit where your work has fallen behind the live current standard (benchmarked against that surface's frontier exemplars) and, on approval, provision the current frontier toolchain. The external standard-SETTER: discovers live (no baked-in tool list), adopts under raze's additive-safety contract. Modes: audit / plan / apply / refresh. |
 
 ### 5 · Ship the craft — turn the work into shareable proof
