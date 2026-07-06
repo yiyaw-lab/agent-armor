@@ -4,3 +4,8 @@ private/
 TASTE.md
 *.secret*
 .DS_Store
+
+# Personal prompt-vault captures stay local by default. Promote a sanitized prompt
+# example intentionally with `git add -f vault/prompt-library/<file>.md`.
+vault/prompt-library/*.md
+!vault/prompt-library/2026-07-02-*.md

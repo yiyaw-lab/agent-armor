@@ -73,6 +73,11 @@ A session's hard-won context evaporates at its end unless you bank it. This is t
 | [vault](vault/) | Prompt capital vault: save high-value prompts with the original preserved, an augmented reusable version, trigger metadata for future retrieval, and a pre-enrichment policy so broad prompts can be quietly sharpened before execution without hijacking the task. |
 | [burn](burn/) | Token-economics engine: audit where a session's tokens actually went (with real-$ math from transcript usage), pay down "session rent" by writing re-learned facts where they load once, and install structural spend disciplines — built on agentic billing mechanics, not "be concise" tips. Modes: audit / rent / charter. |
 
+`vault/prompt-library/` includes a few sanitized examples so the schema is clear,
+but new prompt captures are ignored by default. Treat your raw prompts like
+working notes: keep them local unless you deliberately sanitize and force-add one
+as a reusable public example.
+
 ### 3 · Grade the work, and sharpen the tools — automatically
 Armor that never adjusts to where it keeps getting hit is just decoration. This layer grades each session candidly, then feeds the recurring failures back into the skills themselves.
 
