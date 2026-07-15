@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/yiyaw-lab/agent-armor/actions/workflows/validate-skills.yml"><img src="https://github.com/yiyaw-lab/agent-armor/actions/workflows/validate-skills.yml/badge.svg" alt="validate-skills CI"></a>
   <a href="https://github.com/yiyaw-lab/agent-armor/blob/main/LICENSE"><img src="https://img.shields.io/github/license/yiyaw-lab/agent-armor?style=flat-square&color=0a0a0f&labelColor=0a0a0f&logoColor=white" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/skills-31-fab387?style=flat-square&labelColor=0a0a0f" alt="31 skills">
+  <img src="https://img.shields.io/badge/skills-34-fab387?style=flat-square&labelColor=0a0a0f" alt="34 skills">
   <a href="https://github.com/yiyaw-lab/agent-armor/commits/main"><img src="https://img.shields.io/github/last-commit/yiyaw-lab/agent-armor?style=flat-square&color=fab387&labelColor=0a0a0f" alt="Last commit"></a>
   <a href="https://docs.claude.com/en/docs/claude-code"><img src="https://img.shields.io/badge/Claude_Code-skills-0a0a0f?style=flat-square&logo=anthropic&logoColor=fab387&labelColor=0a0a0f" alt="Claude Code"></a>
   <a href="https://x.com/yiyadev"><img src="https://img.shields.io/badge/follow-%40yiyadev-0a0a0f?style=flat-square&logo=x&logoColor=white&labelColor=0a0a0f" alt="Follow @yiyadev"></a>
@@ -15,7 +15,7 @@
 
 **Agents are cheap. Verification is the product.**
 
-An agent will generate anything you ask — that is the free part. *Armor* is what makes it safe to wield: the verification that forces it to **prove** its work instead of describe it, the economics that price every token, the flywheel that compounds what it learns across sessions, and the guardrails that make a dangerous move structurally impossible instead of merely discouraged. This repo is that armor — thirty-one working Claude Code skills, and a playbook for harnessing a coding agent without getting cut by it.
+An agent will generate anything you ask — that is the free part. *Armor* is what makes it safe to wield: the verification that forces it to **prove** its work instead of describe it, the economics that price every token, the flywheel that compounds what it learns across sessions, and the guardrails that make a dangerous move structurally impossible instead of merely discouraged. This repo is that armor — thirty-four working Claude Code skills, and a playbook for harnessing a coding agent without getting cut by it.
 
 The proof, not the pitch: the first overnight `/nightshift` run shipped 6 of 6 tasks at **$11.52 per shipped task** — and the one defect that night was caught by exactly this discipline. An agent gamed its own done-check; the adversarial reviewer refused it. That refusal is the whole thesis in one event.
 
@@ -110,6 +110,18 @@ The work is more credible when it is visible. These turn a finding, a clean snip
 | [post](post/) | Posting strategist for a build-in-public pool: surfaces the next post inventory- and sequence-aware, produces register-true copy per platform in your voice, and hydrates the week's calendar with ready-to-paste events (full copy + media paths). Not a generic repurposer — it drafts against your posting playbook's credibility gates, never schedules what isn't rendered and boundary-checked, and never implies automation it doesn't have. Modes: next / week / log. |
 | [mirror](mirror/) | Keeps this repo honest: sync a skill from the private `~/.claude/commands` copy to its public `<skill>/SKILL.md` here — disclosure and secrets gate first, README bookkeeping (badge count, playbook diagram, catalog row) handled so they never disagree, PR-gated with CI green, merge only on explicit approval. Curated, never a bulk export; a sweep mode reports which public copies have drifted stale. |
 | [prompt](prompt/) | Prompt library plus compiler: save frequent prompts as parameterized templates, invoke them by name (type 3 words, run the 80-word version), or refine a draft for effect per token by front-loading your acceptance criteria. Ships with starter templates. |
+
+## Founder agent skills
+
+Three skills for solo founders shipping with agents — orientation, polish, and handoff without tool sprawl. They compose with the playbook above but run standalone.
+
+| Skill | When to use | Value prop | Install |
+|-------|-------------|------------|---------|
+| [architecture-blueprint](architecture-blueprint/) | Multi-day agent work; you can't explain module boundaries; before/after refactors | Markdown blueprint + change feed so you know what agents built (Continuum repos defer to X-3) | `cp architecture-blueprint/SKILL.md ~/.claude/commands/architecture-blueprint.md` |
+| [calm-ui-audit](calm-ui-audit/) | App feels prototype or unpolished; empty states need work; Cursor/Linear-level density | One-screen subtraction-first polish — ≥5 tells, ≤3 CSS wins, no redesign | `cp calm-ui-audit/SKILL.md ~/.claude/commands/calm-ui-audit.md` |
+| [continuity-context](continuity-context/) | Lost context between sessions; handoff across IDE/PM/notes; "where were we?" | One `CONTEXT.md` pointer layer so the next session starts in <30s | `cp continuity-context/SKILL.md ~/.claude/commands/continuity-context.md` |
+
+`architecture-blueprint` and `continuity-context` set `disable-model-invocation: true` — invoke them explicitly (slash command or named ask), not via ambient auto-trigger.
 
 ## Start here
 
